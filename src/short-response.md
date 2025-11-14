@@ -50,9 +50,8 @@ const totalArea = shapes.reduce((sum, shape) => sum + shape.getArea(), 0);
 Explain how this code demonstrates **polymorphism**. Why can we call `getArea()` on each shape without checking what type of shape it is?
 
 ## Response 1
-
 ---
-
+This code demonstrates **polymorphism** from how `getArea()` is implemented in each subclass of `Shape`. We are able to call `getArea()` on each shape because of the **prototype chain**, where JavaScript will go up the prototype chain and find the most specific implementation of the method. For example in `Circle`, by calling `getArea()` on a `Circle` instance,  the prototype method that will be used will be `Circle.getArea` since the chain will follow `Circle => Circle.prototype`    
 ## Prompt 2
 
 Look at this code:
@@ -111,3 +110,46 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+Here is the changed code of the above example:
+```js
+class Media {
+  constructor(title) {
+    this.title = title;
+  }
+  play() {
+    return `Playing "${this.title}"`;
+  }
+}
+
+class Song extends Media {
+  constructor(title, artist) {
+    super(title)
+    this.artist = artist;
+  }
+  play() {
+    return `${super.play()} by ${this.artist}`;
+  }
+}
+
+class Podcast extends Media {
+  constructor(title, host) {
+    super(title)
+    this.host = host;
+  }
+  play() {
+    return `🎙️ ${super.play()} hosted by ${this.host}`;
+  }
+}
+
+const playlist = [
+  new Song("Thriller", "Michael Jackson"),
+  new Podcast("CodeNewbie", "Saron Yitbarek"),
+  new Media("voice-memo.mp3")
+];
+
+playlist.forEach(item => {
+  item.play()
+});
+```
+The changes I made were making both `Song` and `Podcast` subclasses of `Media` and then using the `super()` keyword in both the `constructor()` and `play()` properties. After refactoring the code to use polymorphism, the `playlist.forEach()` call now becomes simpler since the callback function now does not have to check the instance of the class to use its respective `play()` method. Making a new `Video` class using the unrefactored code would mean rewriting every property, compared to making it a subclass and using `super()` in its properties. 
